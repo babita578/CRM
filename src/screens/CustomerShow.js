@@ -1,36 +1,22 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-import { useSelector, useDispatch } from "react-redux";
-import { setSelectedCustomer } from "../features/customers/reducers";
+import { View, Text, StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
 import Button from "../components/Button";
 
-export default function CustomersByRegion({ route, navigation }) {
-  const { region } = route.params;
-  const customers = useSelector((state) =>
-    state.customers.list.filter((c) => c.region === region)
-  );
-  const dispatch = useDispatch();
+export default function CustomerShow({ navigation }) {
+  const customer = useSelector((state) => state.customers.selected);
+
+  if (!customer) return null;
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{region} Customers</Text>
-
-      {customers.map((c) => (
-        <TouchableOpacity
-          key={c.id}
-          onPress={() => {
-            dispatch(setSelectedCustomer(c));
-            navigation.navigate("CustomerShow");
-          }}
-        >
-          <Text style={styles.customer}>{c.name}</Text>
-        </TouchableOpacity>
-      ))}
+      <Text style={styles.name}>{customer.name}</Text>
+      <Text style={styles.region}>Region: {customer.region}</Text>
 
       <Button
-        text="Add Customer"
+        text="Edit Customer"
         onPress={() =>
-          navigation.navigate("CustomerNew", { region })
+          navigation.navigate("CustomerEdit", { id: customer.id, name: customer.name , region: customer.region })
         }
       />
     </View>
@@ -38,10 +24,7 @@ export default function CustomersByRegion({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, flex: 1 },
-  title: { fontSize: 24, marginBottom: 12 },
-  customer: {
-    padding: 12,
-    fontSize: 20,
-  },
+  container: { padding: 20 },
+  name: { fontSize: 24, marginBottom: 10 },
+  region: { fontSize: 18 },
 });

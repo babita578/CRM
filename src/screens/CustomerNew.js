@@ -15,10 +15,10 @@ export default function CustomersByRegion({ route, navigation }) {
   return (
     <View style={styles.container}>
     <CustomerForm
-  onSubmit={({ name }) => {
-    dispatch(addCustomer({ name, region }));
-  }}
-  navigation={navigation}
+      onSubmit={({ name }) => {
+        dispatch(addCustomer({ name, region }));
+      }}
+    navigation={navigation}
 />
     </View>
   );

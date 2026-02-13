@@ -30,8 +30,7 @@ export default function CustomersByRegion({ route, navigation }) {
       <Button
         text="Add Customer"
         onPress={() =>
-        { console.log('hello', navigation)
-          navigation.navigate("CustomerNew", { region })}
+          navigation.navigate("CustomerNew", { region})
         }
       />
     </View>

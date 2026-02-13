@@ -22,7 +22,10 @@ export default function CustomerForm({ initial, onSubmit, navigation }) {
       <Button
         text="Save Customer"
         onPress={() => {onSubmit({ name }) 
-        navigation.goBack()} }
+
+       if(initial) {
+        navigation.navigate("CustomersByRegion", {region: initial.region})
+       } else navigation.goBack()} }
       />
     </View>
   );

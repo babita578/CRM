@@ -1,11 +1,12 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { useSelector, useDispatch } from "react-redux";
-import { setSelectedCustomer } from "../features/customers/reducers";
+import { setSelectedCustomer, updateCustomer } from "../features/customers/reducers";
 import Button from "../components/Button";
+import CustomerForm from '../features/customers/components/CustomerForm';
 
 export default function CustomersByRegion({ route, navigation }) {
-  const { region } = route.params;
+  const { region, name , id} = route.params;
   const customers = useSelector((state) =>
     state.customers.list.filter((c) => c.region === region)
   );
@@ -13,26 +14,12 @@ export default function CustomersByRegion({ route, navigation }) {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>{region} Customers</Text>
-
-      {customers.map((c) => (
-        <TouchableOpacity
-          key={c.id}
-          onPress={() => {
-            dispatch(setSelectedCustomer(c));
-            navigation.navigate("CustomerShow");
-          }}
-        >
-          <Text style={styles.customer}>{c.name}</Text>
-        </TouchableOpacity>
-      ))}
-
-      <Button
-        text="Add Customer"
-        onPress={() =>
-          navigation.navigate("CustomerNew", { region })
-        }
-      />
+       <CustomerForm initial={{name, region}}
+        onSubmit={({ name: updatedName }) => {
+        dispatch(updateCustomer({ name: updatedName, region,id }));
+        }}
+        navigation={navigation}
+        />
     </View>
   );
 }

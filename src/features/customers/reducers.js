@@ -16,7 +16,7 @@ const customerSlice = createSlice({
         ...action.payload,
     });
     },
-        updateCustomer: (state, action) => {
+    updateCustomer: (state, action) => {
       const idx = state.list.findIndex(c => c.id === action.payload.id);
       if (idx !== -1) state.list[idx] = action.payload;
     },
